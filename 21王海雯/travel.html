@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>旅行记录 | 蜡笔小新の个人空间</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- 蜡笔小新字体 -->
+    <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@700&family=Ma+Shan+Zheng&display=swap" rel="stylesheet">
+    <!-- 自定义CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .travel-card {
+            transition: all 0.3s ease;
+        }
+        
+        .travel-card:hover {
+            transform: translateY(-10px) scale(1.02);
+        }
+        
+        .travel-img {
+           height: 400px;
+           width: 100%;
+           object-fit: cover;
+           object-position: center;
+        }
+        
+        .map-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--shinchan-red);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            margin: 0 auto 15px;
+        }
+
+    </style>
+</head>
+<body class="shinchan-bg" style="background-color: #f1e12b !important; background: linear-gradient(135deg, #e09238, #c74f34); min-height: 100vh;"></body>
+    <!-- 导航栏 -->
+    <nav class="navbar navbar-expand-lg navbar-light shinchan-nav">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="fas fa-home me-2"></i>
+                <span class="shinchan-font">蜡笔小新の空间</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="life.html">生活碎片</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="hobby.html">兴趣爱好</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="food.html">喜欢美食</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="travel.html">旅行记录</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="message.html">留言板</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 页面标题 -->
+    <header class="page-header">
+        <div class="container">
+            <h1 class="shinchan-font display-4">旅行记录</h1>
+            <p class="lead">和小新一家去旅行，记录每一个快乐的瞬间！</p>
+        </div>
+    </header>
+
+    <!-- 旅行记录内容 -->
+    <section class="content-section">
+        <div class="container">
+            <!-- 厦门之旅 -->
+            <div class="card shinchan-card mb-5 travel-card">
+                <div class="row g-0">
+                    <div class="col-md-4">
+                        <img src="https://img1.baidu.com/it/u=2311803029,1985629960&fm=253&app=138&f=JPEG?w=800&h=898" 
+                              class="img-fluid travel-img" 
+                         style="height: 500px; object-fit: cover;" alt="厦门鼓浪屿">
+                    </div>
+                    <div class="col-md-8">
+                        <div class="card-body">
+                            <h2 class="card-title shinchan-font shinchan-color">
+                                <i class="fas fa-umbrella-beach me-3"></i>厦门之旅
+                            </h2>
+                            <div class="row mb-3">
+                                <div class="col-md-6">
+                                    <h5><i class="fas fa-calendar-alt me-2"></i>时间：2025年暑假</h5>
+                                </div>
+                                <div class="col-md-6">
+                                    <h5><i class="fas fa-map-marker-alt me-2"></i>地点：福建厦门</h5>
+                                </div>
+                            </div>
+                            
+                            <h4>精彩景点：</h4>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <ul>
+                                        <li><strong>鼓浪屿</strong> - 万国建筑博览</li>
+                                        <li><strong>厦门大学</strong> - 中国最美大学</li>
+                                        <li><strong>南普陀寺</strong> - 千年古刹</li>
+                                    </ul>
+                                </div>
+                                <div class="col-md-6">
+                                    <ul>
+                                        <li><strong>环岛路</strong> - 海边骑行</li>
+                                        <li><strong>曾厝垵</strong> - 文艺渔村</li>
+                                        <li><strong>中山路</strong> - 美食步行街</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            
+                            <div class="shinchan-bubble">
+                                <p>"鼓浪屿的海风太舒服了！像小新在海边奔跑一样快乐！"</p>
+                            </div>
+                            
+                            <div class="mt-3">
+                                <span class="badge bg-warning me-2">海岛</span>
+                                <span class="badge bg-primary me-2">美食</span>
+                                <span class="badge bg-success me-2">文化</span>
+                                <span class="badge bg-danger me-2">摄影</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 上海之行 -->
+            <div class="card shinchan-card mb-5 travel-card">
+                <div class="row g-0">
+                    <div class="col-md-8">
+                        <div class="card-body">
+                            <h2 class="card-title shinchan-font shinchan-color">
+                                <i class="fas fa-city me-3"></i>上海之行
+                            </h2>
+                            <div class="row mb-3">
+                                <div class="col-md-6">
+                                    <h5><i class="fas fa-calendar-alt me-2"></i>时间：2024年国庆</h5>
+                                </div>
+                                <div class="col-md-6">
+                                    <h5><i class="fas fa-map-marker-alt me-2"></i>地点：上海</h5>
+                                </div>
+                            </div>
+                            
+                            <h4>必去景点：</h4>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <ul>
+                                        <li><strong>外滩</strong> - 万国建筑群夜景</li>
+                                        <li><strong>东方明珠</strong> - 上海地标</li>
+                                        <li><strong>南京路步行街</strong> - 购物天堂</li>
+                                    </ul>
+                                </div>
+                                <div class="col-md-6">
+                                    <ul>
+                                        <li><strong>城隍庙</strong> - 小吃一条街</li>
+                                        <li><strong>迪士尼乐园</strong> - 童话世界</li>
+                                        <li><strong>田子坊</strong> - 文艺弄堂</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            
+                            <div class="shinchan-bubble">
+                                <p>"外滩的夜景太美了！感觉就像小新看到美女姐姐一样兴奋！"</p>
+                            </div>
+                            
+                            <div class="mt-3">
+                                <span class="badge bg-info me-2">都市</span>
+                                <span class="badge bg-warning me-2">夜景</span>
+                                <span class="badge bg-success me-2">购物</span>
+                                <span class="badge bg-danger me-2">迪士尼</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <img src="https://qcloud.dpfile.com/pc/xW4SfMI9QrhhEcw1v3Z-Byl342t8tMyeZZf3dFRKIa0ysgOa3K8QkvHnyD6SUbzw.jpg" 
+                         class="img-fluid travel-img" 
+                         style="height: 500px; object-fit: cover;"  alt="上海外滩">
+                    </div>
+                </div>
+            </div>
+
+            <!-- 南京游记 -->
+            <div class="card shinchan-card mb-5 travel-card">
+                <div class="row g-0">
+                    <div class="col-md-4">
+                        <img src="https://img1.baidu.com/it/u=1627659111,303083280&fm=253&app=138&f=JPEG?w=800&h=1733" 
+                              class="img-fluid travel-img" 
+                         style="height: 500px; object-fit: cover;"alt="南京夫子庙">
+                    </div>
+                    <div class="col-md-8">
+                        <div class="card-body">
+                            <h2 class="card-title shinchan-font shinchan-color">
+                                <i class="fas fa-landmark me-3"></i>南京游记
+                            </h2>
+                            <div class="row mb-3">
+                                <div class="col-md-6">
+                                    <h5><i class="fas fa-calendar-alt me-2"></i>时间：2024年清明假期</h5>
+                                </div>
+                                <div class="col-md-6">
+                                    <h5><i class="fas fa-map-marker-alt me-2"></i>地点：江苏南京</h5>
+                                </div>
+                            </div>
+                            
+                            <h4>历史之旅：</h4>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <ul>
+                                        <li><strong>夫子庙</strong> - 南京美食集中地</li>
+                                        <li><strong>中山陵</strong> - 孙中山先生陵墓</li>
+                                        <li><strong>明孝陵</strong> - 明朝开国皇帝陵</li>
+                                    </ul>
+                                </div>
+                                <div class="col-md-6">
+                                    <ul>
+                                        <li><strong>秦淮河</strong> - 夜游画舫</li>
+                                        <li><strong>南京博物院</strong> - 历史文物</li>
+                                        <li><strong>总统府</strong> - 民国建筑</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            
+                            <div class="shinchan-bubble">
+                                <p>"夫子庙的小吃真是太棒了！吃了好多动感汉堡级别的好东西！"</p>
+                            </div>
+                            
+                            <div class="mt-3">
+                                <span class="badge bg-brown me-2" style="background-color: #8B4513;">历史</span>
+                                <span class="badge bg-warning me-2">美食</span>
+                                <span class="badge bg-success me-2">文化</span>
+                                <span class="badge bg-primary me-2">古都</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 其他旅行足迹 -->
+            <div class="card shinchan-card">
+                <div class="card-body">
+                    <h2 class="card-title shinchan-font shinchan-color mb-4">
+                        <i class="fas fa-map-marked-alt me-3"></i>其他旅行足迹
+                    </h2>
+                    
+                    <div class="row text-center">
+                        <div class="col-md-3 mb-4">
+                            <div class="map-icon">
+                                <i class="fas fa-mountain"></i>
+                            </div>
+                            <h5>苏州本地</h5>
+                            <p>拙政园、狮子林、平江路、山塘街</p>
+                        </div>
+                        
+                        <div class="col-md-3 mb-4">
+                            <div class="map-icon">
+                                <i class="fas fa-home"></i>
+                            </div>
+                            <h5>家乡宿迁</h5>
+                            <p>项王故里、骆马湖、三台山森林公园</p>
+                        </div>
+                        
+                        <div class="col-md-3 mb-4">
+                            <div class="map-icon">
+                                <i class="fas fa-train"></i>
+                            </div>
+                            <h5>杭州西湖</h5>
+                            <p>断桥残雪、雷峰塔、灵隐寺</p>
+                        </div>
+                        
+                        <div class="col-md-3 mb-4">
+                            <div class="map-icon">
+                                <i class="fas fa-compass"></i>
+                            </div>
+                            <h5>未来计划</h5>
+                            <p>北京长城、西安兵马俑、成都熊猫基地</p>
+                        </div>
+                    </div>
+                    
+                    <div class="text-center mt-4">
+                        <div class="shinchan-bubble d-inline-block">
+                            <p>"动感光波~ 下一站要去哪里好呢？"</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 返回按钮 -->
+    <div class="container text-center mb-5">
+        <a href="index.html" class="btn shinchan-btn-lg">
+            <i class="fas fa-home me-2"></i>返回首页
+        </a>
+    </div>
+
+    <!-- 页脚 -->
+    <footer class="container-fluid shinchan-footer py-4">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5 class="shinchan-font">蜡笔小新の空间</h5>
+                    <p>动感光波~ biu biu biu! 欢迎来到我的个人博客空间</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <p>&copy; 2026 蜡笔小新风格个人博客</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

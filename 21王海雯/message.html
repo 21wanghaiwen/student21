@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>蜡笔小新留言板</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Comic Sans MS', 'Microsoft YaHei', sans-serif;
+            background: linear-gradient(135deg, #ffde59 0%, #ff914d 100%);
+            color: #333;
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+        
+        /* 蜡笔小新装饰元素 */
+        .shinchan-bg {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 200px;
+            height: 200px;
+            opacity: 0.1;
+            z-index: 0;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="45" fill="%23ff4444"/></svg>');
+        }
+        
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 1000px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            border: 5px solid #ff4444;
+        }
+        
+        .header {
+            background: linear-gradient(to right, #ff4444, #ff914d);
+            padding: 30px;
+            text-align: center;
+            color: white;
+        }
+        
+        .header h1 {
+            font-size: 36px;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            font-weight: bold;
+        }
+        
+        .header .subtitle {
+            font-size: 18px;
+            opacity: 0.9;
+        }
+        
+        .content-wrapper {
+            display: flex;
+            min-height: 500px;
+        }
+        
+        .left-panel {
+            flex: 1;
+            padding: 40px;
+            background: #fff9e6;
+            border-right: 3px dashed #ff914d;
+        }
+        
+        .right-panel {
+            flex: 1;
+            padding: 40px;
+            background: #e6f7ff;
+        }
+        
+        .panel-title {
+            font-size: 28px;
+            color: #ff4444;
+            margin-bottom: 30px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #ffde59;
+            position: relative;
+        }
+        
+        .panel-title:after {
+            content: "♪";
+            position: absolute;
+            right: 0;
+            font-size: 24px;
+            color: #ff914d;
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        .form-group label {
+            display: block;
+            font-size: 18px;
+            margin-bottom: 10px;
+            color: #ff4444;
+            font-weight: bold;
+        }
+        
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #ffde59;
+            border-radius: 10px;
+            font-size: 16px;
+            font-family: inherit;
+            background: white;
+            transition: all 0.3s;
+        }
+        
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #ff4444;
+            box-shadow: 0 0 0 3px rgba(255, 68, 68, 0.2);
+        }
+        
+        .form-group textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+        
+        .submit-btn {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(to right, #ff4444, #ff914d);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            margin-top: 20px;
+        }
+        
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 68, 68, 0.4);
+        }
+        
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+        
+        .login-section {
+            margin-top: 40px;
+            padding: 20px;
+            background: white;
+            border-radius: 10px;
+            border: 2px solid #4d94ff;
+        }
+        
+        .login-title {
+            font-size: 24px;
+            color: #4d94ff;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        
+        .password-hint {
+            font-size: 14px;
+            color: #666;
+            margin-top: 10px;
+            text-align: center;
+        }
+        
+        .footer {
+            background: #333;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            font-size: 14px;
+            border-top: 3px solid #ff4444;
+        }
+        
+        .shinchan-quote {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            background: #ffde59;
+            padding: 10px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+            color: #333;
+            border: 2px solid #ff4444;
+        }
+        
+        /* 蜡笔小新风格装饰 */
+        .crayon-border {
+            position: absolute;
+            width: 100%;
+            height: 10px;
+            background: repeating-linear-gradient(
+                90deg,
+                #ff4444,
+                #ff4444 10px,
+                #ffde59 10px,
+                #ffde59 20px
+            );
+            top: -5px;
+            left: 0;
+        }
+        
+        @media (max-width: 768px) {
+            .content-wrapper {
+                flex-direction: column;
+            }
+            
+            .left-panel {
+                border-right: none;
+                border-bottom: 3px dashed #ff914d;
+            }
+            
+            .header h1 {
+                font-size: 28px;
+            }
+        }
+        
+        /* 动画效果 */
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+        
+        .submit-btn {
+            animation: bounce 2s infinite;
+        }
+    </style>
+</head>
+<body>
+    <div class="shinchan-bg"></div>
+    
+    <div class="container">
+        <div class="crayon-border"></div>
+        
+        <div class="header">
+            <h1>🐘 蜡笔小新留言板 🎈</h1>
+            <div class="subtitle">动感光波~ biu biu biu! 快来给我留言吧！</div>
+        </div>
+        
+        <div class="content-wrapper">
+            <!-- 左侧：给我留言 -->
+            <div class="left-panel">
+                <h2 class="panel-title">给我留言</h2>
+                
+                <div class="form-group">
+                    <label>👤 姓名</label>
+                    <input type="text" placeholder="请输入你的名字...">
+                </div>
+                
+                <div class="form-group">
+                    <label>📱 电话</label>
+                    <input type="tel" placeholder="请输入电话号码...">
+                </div>
+                
+                <div class="form-group">
+                    <label>💭 留言内容...</label>
+                    <textarea placeholder="有什么想对我说的？"></textarea>
+                </div>
+                
+                <button type="submit" class="submit-btn">🚀 发送留言</button>
+            </div>
+   
+    <script>
+        // 蜡笔小新留言板交互效果
+        document.addEventListener('DOMContentLoaded', function() {
+            // 获取所有输入框
+            const inputs = document.querySelectorAll('input, textarea');
+            const submitBtn = document.querySelector('.submit-btn');
+            
+            // 为输入框添加焦点效果
+            inputs.forEach(input => {
+                input.addEventListener('focus', function() {
+                    this.style.transform = 'scale(1.02)';
+                    this.style.boxShadow = '0 0 0 3px rgba(255, 68, 68, 0.3)';
+                });
+                
+                input.addEventListener('blur', function() {
+                    this.style.transform = 'scale(1)';
+                    this.style.boxShadow = 'none';
+                });
+            });
+            
+            // 提交按钮点击效果
+            submitBtn.addEventListener('click', function() {
+                const nameInput = document.querySelector('input[type="text"]');
+                const messageInput = document.querySelector('textarea');
+                
+                if (nameInput.value && messageInput.value) {
+                    // 播放蜡笔小新音效提示
+                    playShinchanSound();
+                    
+                    // 按钮动画
+                    this.innerHTML = '🎯 发送成功！';
+                    this.style.background = 'linear-gradient(to right, #4CAF50, #8BC34A)';
+                    
+                    // 显示成功消息
+                    setTimeout(() => {
+                        alert('动感光波~ biu biu biu! 留言发送成功！\n小新已经收到你的消息啦~');
+                        
+                        // 重置按钮
+                        this.innerHTML = '🚀 发送留言';
+                        this.style.background = 'linear-gradient(to right, #ff4444, #ff914d)';
+                        
+                        // 清空表单
+                        inputs.forEach(input => {
+                            input.value = '';
+                        });
+                    }, 1000);
+                } else {
+                    // 显示错误提示
+                    alert('🎈 哎呀！请填写姓名和留言内容哦！');
+                    playErrorSound();
+                }
+            });
+            
+            // 模拟蜡笔小新音效
+            function playShinchanSound() {
+                const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                const oscillator = audioContext.createOscillator();
+                const gainNode = audioContext.createGain();
+                
+                oscillator.connect(gainNode);
+                gainNode.connect(audioContext.destination);
+                
+                oscillator.frequency.setValueAtTime(440, audioContext.currentTime);
+                oscillator.frequency.exponentialRampToValueAtTime(880, audioContext.currentTime + 0.1);
+                
+                gainNode.gain.setValueAtTime(0.1, audioContext.currentTime);
+                gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.2);
+                
+                oscillator.start(audioContext.currentTime);
+                oscillator.stop(audioContext.currentTime + 0.2);
+                
+                // 添加视觉反馈
+                document.querySelector('.container').style.boxShadow = '0 0 30px #ff4444';
+                setTimeout(() => {
+                    document.querySelector('.container').style.boxShadow = '0 10px 30px rgba(0, 0, 0, 0.2)';
+                }, 300);
+            }
+            
+            function playErrorSound() {
+                const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                const oscillator = audioContext.createOscillator();
+                const gainNode = audioContext.createGain();
+                
+                oscillator.connect(gainNode);
+                gainNode.connect(audioContext.destination);
+                
+                oscillator.frequency.setValueAtTime(220, audioContext.currentTime);
+                oscillator.frequency.exponentialRampToValueAtTime(110, audioContext.currentTime + 0.2);
+                
+                gainNode.gain.setValueAtTime(0.1, audioContext.currentTime);
+                gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.3);
+                
+                oscillator.start(audioContext.currentTime);
+                oscillator.stop(audioContext.currentTime + 0.3);
+            }
+            
+            // 随机显示蜡笔小新语录
+            const shinchanQuotes = [
+                "🐘 大象~大象~你的留言为什么这么重要？",
+                "🎈 动感光波~ biu biu biu!",
+                "🍫 我要吃巧克力饼干！",
+                "👩 小姐，你喜欢吃青椒吗？",
+                "🚀 动感超人，变身！",
+                "🏠 妈妈，你回来了！",
+                "🎨 我是野原新之助，今年5岁！",
+                "🐶 小白，我们去散步吧！"
+            ];
+            
+            const quoteElement = document.querySelector('.shinchan-quote');
+            let quoteIndex = 0;
+            
+            // 每5秒切换一次语录
+            setInterval(() => {
+                quoteIndex = (quoteIndex + 1) % shinchanQuotes.length;
+                quoteElement.textContent = shinchanQuotes[quoteIndex];
+                
+                // 添加切换动画
+                quoteElement.style.opacity = '0';
+                setTimeout(() => {
+                    quoteElement.style.opacity = '1';
+                }, 300);
+            }, 5000);
+        });
+    </script>
+</body>
+</html>
